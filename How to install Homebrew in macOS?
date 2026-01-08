@@ -1,0 +1,75 @@
+How to install Homebrew in macOS?????
+
+Prerequisites (One-Time Check)
+macOS Version
+Homebrew supports the latest stable macOS versions.
+Run the below command in Terminal to Check version of macOS:
+sw_vers
+
+Internet Connection
+Required to download Xcode Command Line Tools and Homebrew packages.
+
+
+
+Step 1: Open Terminal
+Press Cmd + Space
+Type Terminal
+Press Enter
+
+Step 2: Install Xcode Command Line Tools(Required), If already not installed
+Homebrew depends on Apple’s developer tools.
+Run:
+xcode-select --install
+A popup will appear → Click Install
+Wait until installation completes
+
+Verify:
+xcode-select -p
+Expected output:
+/Library/Developer/CommandLineTools
+
+Step 3: Install Homebrew (Apple Silicon–Compatible)
+Run the official Homebrew install script by copying below command or can visit https://brew.sh and copy command from there to run:
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+What happens internally:
+Detects Apple Silicon
+Installs Homebrew in:
+/opt/homebrew
+Sets up core packages
+Prompts for your Mac password. Then enter your password.
+
+
+Step 4: Add Homebrew to Your Shell Environment (IMPORTANT)
+For Apple Silicon, Homebrew is not automatically available in PATH.
+If you are using Zsh (default on macOS):
+Run:
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+Verify PATH:
+echo $PATH
+You should see:
+/opt/homebrew/bin
+
+
+Step 5: Verify Homebrew Installation
+Run:
+brew --version
+Expected output example:
+Homebrew 5.x.x
+
+Run health check:
+brew doctor
+
+If everything is correct:
+Your system is ready to brew.
+
+Step 6: To verify if brew is working or not Test with a Real Package
+Install a commonly used tool by running in terminal:
+brew install git
+
+Verify:
+git --version
+
+If it is giving the result then Congratulations...!!, You have successfully installed brew in your macOS.
